@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>FLASHPOINT — Новогодний ивент</title>
+<style>
+:root{--bg:#07110e;--panel:#101d18;--panel2:#172820;--red:#c91f32;--gold:#f2c65d;--white:#f7f4ec;--muted:#b7c4bb;--green:#1f6b46}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(circle at 12% 18%,#f2c65d 0 1px,transparent 2px),radial-gradient(circle at 78% 32%,#fff 0 1px,transparent 2px),radial-gradient(circle at 42% 76%,#c91f32 0 1px,transparent 2px);background-size:95px 95px,130px 130px,160px 160px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto;position:relative}
+header{border-bottom:1px solid #292c32;background:rgba(5,18,13,.92);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-weight:900;letter-spacing:3px;font-size:20px}.logo span{color:var(--red)}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--gold)}
+.hero{padding:90px 0 76px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(31,107,70,.24),transparent 65%)}
+.hero:before{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(227,38,54,.2);border-radius:50%;left:50%;top:10px;transform:translateX(-50%);box-shadow:0 0 0 45px rgba(227,38,54,.025),0 0 0 90px rgba(227,38,54,.02)}
+.kicker{color:var(--gold);font-weight:700;letter-spacing:4px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(38px,8vw,82px);line-height:.98;letter-spacing:-2px;margin:18px 0 14px;font-weight:900;text-transform:uppercase}
+h1 span{color:var(--red);display:block}
+.lead{max-width:660px;margin:20px auto;color:#c5c8ce;font-size:17px}
+.datepill{display:inline-block;box-shadow:0 0 24px rgba(242,198,93,.12);border:1px solid var(--gold);color:var(--gold);padding:9px 18px;margin-top:18px;letter-spacing:2px;font-weight:800;font-size:13px}
+.hero-actions{margin-top:30px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;background:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+.btn.outline{background:transparent;border:1px solid #555}
+section{padding:55px 0}
+.section-head{margin-bottom:26px}
+.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+h2{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:7px 0 8px;text-transform:uppercase}
+.section-desc{color:var(--muted);margin:0;max-width:700px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#193526,#101b16);border:1px solid #2a2e36;padding:23px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--red)}
+.num{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}
+.card h3{margin:8px 0 9px;font-size:21px;text-transform:uppercase}
+.card p{color:#b9bdc5;font-size:14px;margin:0}
+.date{display:inline-block;color:var(--red);font-weight:800;font-size:12px;letter-spacing:1px;margin-top:16px}
+.secondary .card:before{background:var(--gold)}
+.secondary .date{color:var(--gold)}
+.vote{background:linear-gradient(120deg,#1b3527,#101a15);border:1px solid #3b3030;padding:30px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
+.vote h3{font-size:25px;margin:0 0 10px;text-transform:uppercase}
+.vote p{color:#c0c3ca;margin:0}
+.vote-date{border-left:1px solid #4b3b20;padding-left:25px}
+.vote-date strong{display:block;color:var(--gold);font-size:36px;line-height:1.1}
+.vote-date span{color:var(--muted);font-size:13px}
+.prize{border:1px solid var(--gold);background:radial-gradient(ellipse at top,#3b3020,#12251a 70%);text-align:center;padding:42px 24px}
+.prize .big{font-size:12px;color:var(--gold);letter-spacing:4px;font-weight:900}
+.prize h2{font-size:clamp(28px,5vw,46px);margin:12px 0}
+.prize p{max-width:650px;margin:0 auto;color:#c6c8cd}
+.timeline{border-left:2px solid #4a252b;margin-left:8px;padding-left:22px;display:grid;gap:15px}
+.event{position:relative;display:grid;grid-template-columns:145px 1fr;gap:15px;padding:13px 16px;background:var(--panel);border:1px solid #292d34}
+.event:before{content:"";position:absolute;width:10px;height:10px;background:var(--red);border:3px solid var(--bg);border-radius:50%;left:-30px;top:20px}
+.event time{color:var(--gold);font-weight:800;font-size:13px}
+.event span{font-size:14px;color:#d4d6db}
+.finalnote{text-align:center;color:var(--muted);max-width:720px;margin:20px auto 0}
+footer{border-top:1px solid #294536;background:#08140f;padding:28px 0;text-align:center;color:#858b95;font-size:12px;letter-spacing:1px}
+footer strong{color:var(--red);letter-spacing:2px}
+@media(max-width:760px){.navlinks{gap:12px;font-size:11px}.cards{grid-template-columns:1fr}.vote{grid-template-columns:1fr}.vote-date{border-left:0;border-top:1px solid #4b3b20;padding:18px 0 0}.hero{padding:70px 0 55px}.event{grid-template-columns:1fr;gap:3px}}
+@media(max-width:430px){.navlinks a:nth-child(2){display:none}.logo{font-size:17px}.wrap{width:min(100% - 28px,1080px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">FLASH<span>POINT</span></a>
+    <nav class="navlinks"><a href="#main">Основные игры</a><a href="#extra">Дополнительные</a><a href="#calendar">Календарь</a></nav>
+  </div>
+</header>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="kicker">❄ WARFACE • CLAN EVENT • ❄</div>
+      <h1>❄ Новогодний <span>ивент</span> ❄</h1>
+      <p class="lead">Бойцы, готовьтесь! Собираемся всем кланом, чтобы провести праздничные игровые вечера, устроить соревнования и вместе встретить Новый год.</p>
+      <div class="datepill">🎄 15 — 27 ДЕКАБРЯ 🎄</div>
+      <div class="hero-actions"><a class="btn" href="#calendar">Смотреть расписание</a><a class="btn outline" href="#prize">Главный подарок</a></div>
+    </div>
+  </div>
+
+  <section id="main">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">01 / Главные события</div><h2>Основные игры</h2><p class="section-desc">С 20 по 25 декабря проведём три главные игры. После них выберем любимый режим участников клана.</p></div>
+      <div class="cards">
+        <article class="card"><div class="num">01 — HIDE & SEEK</div><h3>Прятки</h3><p>Проверим, кто лучше всех умеет прятаться, искать и оставаться незамеченным.</p><div class="date">20–25 ДЕКАБРЯ</div></article>
+        <article class="card"><div class="num">02 — MINESWEEPER</div><h3>Сапёр</h3><p>Испытание на внимательность, логику и удачу. Ошибка может стоить победы!</p><div class="date">20–25 ДЕКАБРЯ</div></article>
+        <article class="card"><div class="num">03 — CHASE</div><h3>Догонялки</h3><p>Скорость, реакция и выносливость. Посмотрим, кто сможет убежать от остальных!</p><div class="date">20–25 ДЕКАБРЯ</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="extra" class="secondary">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">02 / Дополнительная программа</div><h2>Ещё три игровых вечера</h2><p class="section-desc">Разогреваемся перед главными соревнованиями — три отдельных встречи в праздничной атмосфере.</p></div>
+      <div class="cards">
+        <article class="card"><div class="num">15 ДЕКАБРЯ</div><h3>Ангар: Новый год</h3><p>Новогодние испытания с необычным вооружением и праздничными модулями.</p><div class="date">15 ДЕКАБРЯ</div></article>
+        <article class="card"><div class="num">17 ДЕКАБРЯ</div><h3>Арсенал — Особняк</h3><p>Особая игровая встреча на знакомой карте в новогодней атмосфере.</p><div class="date">17 ДЕКАБРЯ</div></article>
+        <article class="card"><div class="num">19 ДЕКАБРЯ</div><h3>Штурм Blackwood</h3><p>Новогодний штурм, командная игра и завершение дополнительной программы.</p><div class="date">19 ДЕКАБРЯ</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="vote">
+    <div class="wrap">
+      <div class="vote">
+        <div><div class="eyebrow">26 декабря</div><h3>Блиц-опрос и выбор победителя</h3><p>После проведения трёх основных игр каждый участник сможет отдать голос за понравившийся режим. Игра, набравшая больше всего голосов, станет победителем и получит собственный финальный праздничный ивент.</p></div>
+        <div class="vote-date"><strong>26.12</strong><span>Определяем игру-победителя</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prize">
+    <div class="wrap">
+      <div class="prize">
+        <div class="big">🎁 27 ДЕКАБРЯ • ФИНАЛ 🎁</div>
+        <h2>Главный новогодний подарок</h2>
+        <p>В этот день состоится праздничный денежный ивент по игре, которая наберёт больше всего голосов. Участников ждёт финальная борьба за главный новогодний подарок!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">03 / Не пропусти</div><h2>Общий календарь</h2><p class="section-desc">Все даты новогоднего кланового ивента в одном месте.</p></div>
+      <div class="timeline">
+        <div class="event"><time>15 декабря</time><span>Ангар: Новый год</span></div>
+        <div class="event"><time>17 декабря</time><span>Арсенал — Особняк</span></div>
+        <div class="event"><time>19 декабря</time><span>Штурм Blackwood</span></div>
+        <div class="event"><time>20–25 декабря</time><span>Прятки, Сапёр и Догонялки</span></div>
+        <div class="event"><time>26 декабря</time><span>Блиц-опрос и выбор победившей игры</span></div>
+        <div class="event"><time>27 декабря</time><span><b style="color:#e0b34e">Главное событие:</b> праздничный денежный ивент по игре-победителю и вручение главного подарка</span></div>
+      </div>
+      <p class="finalnote">Неважно, кто выше по званию или лучше стреляет. Главное — собраться всем кланом, весело провести время и встретить Новый год вместе.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><strong>❄ FLASHPOINT ❄</strong><br>ВСТРЕЧАЕМ НОВЫЙ ГОД НА ПОЛЕ БОЯ 🎄</div></footer>
+</body>
+</html>
